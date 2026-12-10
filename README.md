@@ -1,19 +1,28 @@
-# anna-exe-portfolio
-Static personal site. No build step, no backend, no dependencies.
+# ANNA.EXE — Developer Portfolio
 
-## Edit
-All content lives in `data.js`. Anything starting with `REPLACE` renders as a dashed placeholder; swap in a real URL or text. Put your resume at `assets/resume.pdf` and set its link. Add screenshots to `assets/` and reference them from the project data (add an `img` field and render it in `app.js` if wanted). Add archive entries to the `archive` array.
+Static personal engineering portfolio for **Anna Maria Prince** (`ANNA.EXE`). Zero build step, zero npm dependencies, fully Vercel-ready.
 
-## Run locally
-Open `index.html`, or run `npx serve .` / `python3 -m http.server`.
+## Architecture
+- `index.html` — Semantic HTML5 structure, Open Graph metadata, Google Fonts (`Space Grotesk`, `Instrument Serif`, `IBM Plex Sans`, `JetBrains Mono`), responsive navigation, and `Ctrl/⌘ K` command palette.
+- `style.css` — Editorial dark carbon design system (`:root` design tokens, asymmetrical layouts, responsive breakpoints, and `prefers-reduced-motion` support).
+- `data.js` — Single source of truth (`window.SITE`) for projects, verified `gem5` CSV datasets, experience, honors, lab domains/notebook entries, archive, and contact links.
+- `diagrams.js` — Vanilla SVG generators for the interactive DevFlow 3-tier container architecture diagram and the `gem5` empirical latency/throughput chart + 8×8 `Mesh_XY` schematic.
+- `app.js` — Modular DOM rendering, keyboard-accessible project tabs, honors category filter, interactive Lab systems graph, scroll spy, copy-email action, and command palette.
 
-## Push to GitHub
-`git init && git add . && git commit -m "init" && git branch -M main`
-Create an empty repo named `anna-exe-portfolio` on github.com, then
-`git remote add origin <your-repo-url> && git push -u origin main`.
+## Updating Content
+Edit `data.js` to add:
+- **Future internships / roles**: Append an entry to `window.SITE.experience`.
+- **Awards / hackathons**: Append an entry to `window.SITE.honors` (`kind`: `"award"`, `"recognition"`, `"program"`, or `"hackathon"`).
+- **Projects / Lab experiments**: Append to `window.SITE.projects` or `window.SITE.labEntries`.
+- **Archive & writing**: Append to `window.SITE.archive`.
 
-## Deploy (free, HTTPS)
-Vercel or Netlify: "Import from GitHub", pick the repo. Framework: Other. Build command: none. Output directory: `.` (root). Every push to `main` redeploys automatically. GitHub Pages also works (Settings → Pages → main / root).
+## Run Locally
+```bash
+python -m http.server 8000
+# or
+npx serve .
+```
+Then open `http://localhost:8000`.
 
-## Update later
-Edit `data.js` → commit → push. The host publishes it.
+## Deployment (Vercel)
+Static site — Framework preset: **Other**, Build command: *none*, Output directory: `.` (root).
